@@ -1,0 +1,117 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4><i class="fas fa-list"></i> Interview List</h4>
+  <button
+    class="btn btn-danger"
+    (click)="clearAll()"
+    *ngIf="interviews.length > 0"
+  >
+    <i class="fas fa-trash"></i> Clear All
+  </button>
+</div>
+
+<div class="d-flex gap-2 mb-3">
+  <input
+    class="form-control"
+    placeholder="Search company or role"
+    [(ngModel)]="search"
+    (input)="applyFilters()"
+  />
+  <select
+    class="form-control"
+    [(ngModel)]="filterStatus"
+    (change)="applyFilters()"
+  >
+    <option value="">All Status</option>
+    <option>Applied</option>
+    <option>Interview</option>
+    <option>Selected</option>
+    <option>Rejected</option>
+  </select>
+</div>
+
+<div class="table-scroll">
+  <table class="table table-dark table-hover fade-in">
+    <table
+      class="table table-hover mb-3"
+      *ngIf="paginatedInterviews.length > 0; else noData"
+    >
+      <thead class="table-dark">
+        <tr>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+       <tr *ngFor="let i of paginatedInterviews; trackBy: trackById">
+  
+  <!-- VIEW MODE -->
+  <ng-container *ngIf="!i.editing; else editMode">
+    <td>{{ i.company }}</td>
+    <td>{{ i.role }}</td>
+    <td>{{ i.date }}</td>
+    <td>
+      <span class="badge" [ngClass]="getStatusClass(i.status)">
+        {{ i.status }}
+      </span>
+    </td>
+    <td>
+      <button class="btn btn-sm btn-outline-warning me-2" (click)="startEdit(i)">Edit</button>
+      <button class="btn btn-sm btn-outline-danger" (click)="delete(i.id)">Delete</button>
+    </td>
+  </ng-container>
+
+  <!-- EDIT MODE -->
+  <ng-template #editMode>
+    <td><input [(ngModel)]="i.company" class="form-control edit-form"></td>
+    <td><input [(ngModel)]="i.role" class="form-control edit-form"></td>
+    <td><input type="date" [(ngModel)]="i.date" class="form-control edit-form"></td>
+    <td>
+      <select [(ngModel)]="i.status" class="form-control edit-form">
+        <option>Applied</option>
+        <option>Interview</option>
+        <option>Selected</option>
+        <option>Rejected</option>
+      </select>
+    </td>
+    <td>
+      <button class="btn btn-sm btn-success me-2" (click)="saveEdit(i)">Save</button>
+      <button class="btn btn-sm btn-secondary" (click)="cancelEdit(i)">Cancel</button>
+    </td>
+  </ng-template>
+
+</tr>
+
+      </tbody>
+    </table>
+  </table>
+</div>
+<!-- Pagination -->
+<div
+  class="d-flex justify-content-between align-items-center"
+  *ngIf="totalPages > 1"
+>
+  <button
+    class="btn btn-secondary"
+    (click)="prevPage()"
+    [disabled]="currentPage === 1"
+  >
+    <i class="fas fa-chevron-left"></i> Previous
+  </button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button
+    class="btn btn-secondary"
+    (click)="nextPage()"
+    [disabled]="currentPage === totalPages"
+  >
+    Next <i class="fas fa-chevron-right"></i>
+  </button>
+</div>
+
+<ng-template #noData>
+  <p class="text-center text-muted mt-4">
+    <i class="fas fa-inbox"></i> No interviews found. Add one to get started!
+  </p>
+</ng-template>

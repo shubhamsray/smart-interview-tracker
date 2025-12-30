@@ -27,8 +27,9 @@
               }
             ],
             "styles": [
-              "src/styles.css"
-            ],
+                    "node_modules/bootstrap/dist/css/bootstrap.min.css",
+                    "src/styles.css"
+                      ],
             "scripts": []
           },
           "configurations": {
@@ -92,5 +93,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "7d2fe6e4-302b-4790-a804-a3fd20a5474e"
   }
 }

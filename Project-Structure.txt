@@ -1,0 +1,9 @@
+src/app/
+ ├── models/
+ │    └── interview.model.ts
+ ├── services/
+ │    └── interview.service.ts
+ ├── components/
+ │    ├── add-interview/
+ │    └── interview-list/
+ ├── app.component.ts

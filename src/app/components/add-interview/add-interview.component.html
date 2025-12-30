@@ -1,0 +1,30 @@
+<h4 class="mb-3"><i class="fas fa-plus-circle"></i> Add New Interview</h4>
+
+<div class="form-group mb-3">
+  <label for="company" class="form-label">Company</label>
+  <input id="company" class="form-control" placeholder="e.g., Google" [(ngModel)]="company" [class.is-invalid]="!company && submitted">
+</div>
+
+<div class="form-group mb-3">
+  <label for="role" class="form-label">Role</label>
+  <input id="role" class="form-control" placeholder="e.g., Software Engineer" [(ngModel)]="role" [class.is-invalid]="!role && submitted">
+</div>
+
+<div class="form-group mb-3">
+  <label for="date" class="form-label">Interview Date</label>
+  <input id="date" type="date" class="form-control" [(ngModel)]="date" [class.is-invalid]="!date && submitted">
+</div>
+
+<div class="form-group mb-4">
+  <label for="status" class="form-label">Status</label>
+  <select id="status" class="form-control" [(ngModel)]="status">
+    <option>Applied</option>
+    <option>Interview</option>
+    <option>Selected</option>
+    <option>Rejected</option>
+  </select>
+</div>
+
+<button class="btn btn-primary w-100 pulse-btn" (click)="save()" [disabled]="!isFormValid()">
+  <i class="fas fa-save"></i> Save Interview
+</button>

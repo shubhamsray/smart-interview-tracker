@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+/* * {
+  box-sizing: border-box;
+} */
+
+/* html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+} */
+
+/* inputs */
+input, select {
+  background-color: #020617;
+  color: #f9fafb;
+  border: 1px solid #334155;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+}
+
+option {
+  background: #020617;
+  color: #f9fafb;
+}
